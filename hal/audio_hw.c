@@ -7308,6 +7308,7 @@ static int adev_update_voice_comm_input_stream(struct stream_in *in,
     bool valid_ch = audio_channel_count_from_in_mask(in->channel_mask) == 1;
 
 #ifndef COMPRESS_VOIP_ENABLED
+#if 0
     if (valid_rate && valid_ch &&
         (in->dev->mode == AUDIO_MODE_IN_COMMUNICATION ||
          in->source == AUDIO_SOURCE_VOICE_COMMUNICATION)) {
@@ -7321,6 +7322,7 @@ static int adev_update_voice_comm_input_stream(struct stream_in *in,
                "sample rate %u, channel mask 0x%X",
                __func__, config->sample_rate, in->channel_mask);
     }
+#endif
     in->config.rate = config->sample_rate;
     in->sample_rate = config->sample_rate;
 #else
